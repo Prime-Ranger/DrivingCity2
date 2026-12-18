@@ -28,6 +28,11 @@
       </div>
     </div>
     <script>
+      if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then((reg) => {
+    if (!navigator.serviceWorker.controller) location.reload();
+  });
+}
       let canvas = document.querySelector("#unity-canvas");
       let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
 
